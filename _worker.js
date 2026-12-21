@@ -177,6 +177,7 @@ export default {
     body = patchDenmark2026Status(body, path);
     body = addItalyArticleSchema(body, path);
     body = ensureSocialSEO(body, canonical, path);
+    body = body.replace(/<footer\b[\s\S]*?<\/footer>/gi, footer => footer.replace(/<a\b[^>]*\bhref=[\x22\x27]https?:\/\/(?:www\.)?(?:aloalmanyavize\.com|alovizegereklievraklar\.com)(?:\/[^\x22\x27]*)?[\x22\x27][^>]*>/gi, tag => { const rel = tag.match(/\brel=[\x22\x27]([^\x22\x27]*)[\x22\x27]/i); const values = [...new Set([...(rel ? rel[1].split(/\s+/).filter(Boolean) : []), "nofollow", "noopener"])].join(" "); return rel ? tag.replace(rel[0], `rel="${values}"`) : tag.replace(/>$/, ` rel="${values}">`); }));
     headers.delete("content-length");
     headers.set("Link", `<${canonical}>; rel="canonical"`);
     return new Response(body, { status: response.status, statusText: response.statusText, headers });
