@@ -59,7 +59,8 @@ def resolve_local(value: str, page: Path) -> Path | None:
     return candidate
 
 def main() -> int:
-    expected_nav = ["/ulkeler/","/#hizmetler","/gerekli-evraklar/","/randevu-talebi/","/blog/","/haberler/","/hakkimizda/","/#iletisim"]
+    expected_nav = ["/ulkeler/","/#hizmetler","/gerekli-evraklar/","/idata-ankara/","/vfs-global-ankara/","/blog/","/haberler/","/randevu-talebi/","/hakkimizda/","/iletisim/"]
+    expected_guides = ["/idata-ankara/","/vfs-global-ankara/","/blog/","/haberler/"]
     errors, warnings = [], []
     pages = sorted(
         p for p in ROOT.rglob("index.html")
@@ -87,10 +88,15 @@ def main() -> int:
             errors.append(f"{rel}: primary navigation missing")
         else:
             menu_hrefs = re.findall(r'<a\b[^>]*href="([^"]+)"', header_nav.group(1), re.I)
-            homepage_nav = expected_nav[:6] + ["/idata-ankara/", "/vfs-global-ankara/"] + expected_nav[6:]
-            allowed_nav = homepage_nav if rel == "index.html" else expected_nav
-            if menu_hrefs != allowed_nav:
+            if menu_hrefs != expected_nav:
                 errors.append(f"{rel}: inconsistent primary navigation {menu_hrefs}")
+            group = re.search(r'<details\b[^>]*class="gv-guide-menu"[^>]*>[\s\S]*?</details>', header_nav.group(1), re.I)
+            if not group or re.findall(r'<a\b[^>]*href="([^"]+)"', group.group(0), re.I) != expected_guides:
+                errors.append(f"{rel}: guide menu missing or inconsistent")
+            else:
+                top_links = re.findall(r'<a\b[^>]*href="([^"]+)"', header_nav.group(1).replace(group.group(0), ""), re.I)
+                if len(top_links) + 1 != 7:
+                    errors.append(f"{rel}: expected exactly seven top-level navigation items")
         if doc.h1 != 1:
             errors.append(f"{rel}: expected one H1, found {doc.h1}")
         for href in doc.links:
