@@ -7,3 +7,8 @@
 @import url('/no-plane.css?v=1');
 @import url('/site-repair.css?v=20261011-conversion');
 @import url('/premium-unified.css?v=20261015-contrast');
+
+/* Accessible no-script guide menu */
+.gv-guide-menu{position:relative;display:inline-block;flex:none}.gv-guide-menu summary{cursor:pointer;list-style:none;font-weight:600;white-space:nowrap}.gv-guide-menu summary::after{content:" ▾"}.gv-guide-menu[open]>div{position:absolute;z-index:40;top:100%;left:0;min-width:190px;padding:8px;background:#fff;color:#172a43;border:1px solid #dce5f0;border-radius:8px;box-shadow:0 8px 24px #10274422}.gv-guide-menu[open]>div>a{display:block;padding:8px;color:#172a43;white-space:nowrap}.gv-guide-menu summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:760px){.gv-guide-menu[open]>div{position:static;min-width:0;box-shadow:none;white-space:normal}.gv-guide-menu[open]>div>a{white-space:normal}.gv-guide-menu{max-width:100%}}
+
+.gv-mobile-guide-menu{display:none}@media(max-width:980px){.gv-mobile-guide-menu{display:block;position:relative;flex:none}.gv-mobile-guide-menu summary{cursor:pointer;list-style:none;color:inherit;font-weight:700;padding:8px}.gv-mobile-guide-menu[open]>div{position:absolute;z-index:100;right:0;top:100%;background:#fff;color:#172a43;border-radius:8px;padding:8px;box-shadow:0 6px 24px #10274433;min-width:165px;max-width:80vw;max-height:65vh;overflow:auto}.gv-mobile-guide-menu a{display:block;padding:8px;color:#172a43}.gv-mobile-guide-menu summary:focus-visible{outline:2px solid currentColor}}
