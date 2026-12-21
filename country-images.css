@@ -3,13 +3,13 @@
 .premiumCountryGrid>a:before{background-repeat:no-repeat;background-size:cover;background-position:center}
 
 /* 01 Almanya — Berlin / Brandenburg */
-.premiumCountryGrid>a:nth-child(1):before{background-image:url('/assets/seo-media/photo-1659342126732-98ab9efd9ce0.webp')}
+.premiumCountryGrid>a:nth-child(1):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 02 Avusturya — Viyana / Schönbrunn */
-.premiumCountryGrid>a:nth-child(2):before{background-image:url('/assets/seo-media/photo-1584088484864-69525c0575b5.webp')}
+.premiumCountryGrid>a:nth-child(2):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 03 Belçika — Brüksel / Grand Place */
 .premiumCountryGrid>a:nth-child(3):before{background-image:url('https://assets.eberhardt-travel.de/2021/05/64486c5a537f7a1b42f71423.jpg?ar=1.3&crop=faces&fit=crop&w=900')}
 /* 04 Bulgaristan — Sofya / Aleksandr Nevski */
-.premiumCountryGrid>a:nth-child(4):before{background-image:url('/assets/seo-media/photo-1641458707290-7d26822014e3.webp')}
+.premiumCountryGrid>a:nth-child(4):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 05 Hırvatistan — Dubrovnik */
 .premiumCountryGrid>a:nth-child(5):before{background-image:url('https://static.wixstatic.com/media/98ee6b_6df9abb99287420a8a662f5dbf449dce~mv2.jpeg/v1/fill/w_900,h_560,al_c,q_82,enc_avif,quality_auto/98ee6b_6df9abb99287420a8a662f5dbf449dce~mv2.jpeg')}
 /* 06 Çekya — Prag / Charles Bridge */
@@ -21,11 +21,11 @@
 /* 09 Finlandiya — Helsinki */
 .premiumCountryGrid>a:nth-child(9):before{background-image:url('https://elamys-group2.imgix.net/elamysmatkat/iStock-2229489521.jpg?auto=format&fit=crop&w=900&q=80')}
 /* 10 Fransa — Paris / Eyfel */
-.premiumCountryGrid>a:nth-child(10):before{background-image:url('/assets/seo-media/photo-1431377837478-618c5b187982.webp')}
+.premiumCountryGrid>a:nth-child(10):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 11 Yunanistan — Atina / Akropolis */
-.premiumCountryGrid>a:nth-child(11):before{background-image:url('/assets/seo-media/photo-1603565816030-6b389eeb23cb.webp')}
+.premiumCountryGrid>a:nth-child(11):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 12 Macaristan — Budapeşte / Parlamento */
-.premiumCountryGrid>a:nth-child(12):before{background-image:url('/assets/seo-media/photo-1756326518956-e9388bd205b4.webp')}
+.premiumCountryGrid>a:nth-child(12):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 13 İzlanda — Seljalandsfoss */
 .premiumCountryGrid>a:nth-child(13):before{background-image:url('https://cdn-adventures-live.azureedge.net/adventurescache/1/b/b/a/4/7/1bba471a708fe7e4de3934a6faa05e72f4a56c2e.jpg')}
 /* 14 İtalya — Roma / Kolezyum */
@@ -43,17 +43,17 @@
 /* 20 Hollanda — Amsterdam kanalları */
 .premiumCountryGrid>a:nth-child(20):before{background-image:url('https://www.axians.com/app/uploads/sites/11/2024/12/adrien-olichon-QRtym77B6xk-unsplash-scaled.jpg')}
 /* 21 Norveç — Bergen */
-.premiumCountryGrid>a:nth-child(21):before{background-image:url('/assets/seo-media/photo-1671465436366-9584e93497b0.webp')}
+.premiumCountryGrid>a:nth-child(21):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 22 Polonya — Krakow */
 .premiumCountryGrid>a:nth-child(22):before{background-image:url('https://falstaff.b-cdn.net/storage/2025/12/shutterstock_2436085449.jpg')}
 /* 23 Portekiz — Lizbon */
-.premiumCountryGrid>a:nth-child(23):before{background-image:url('/assets/seo-media/photo-1754151630904-da4334bddfbf.webp')}
+.premiumCountryGrid>a:nth-child(23):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 24 Romanya — Braşov */
 .premiumCountryGrid>a:nth-child(24):before{background-image:url('https://i.pinimg.com/736x/26/b1/87/26b18714efd25dcc84801c78671f6df8.jpg')}
 /* 25 Slovakya — Bratislava */
 .premiumCountryGrid>a:nth-child(25):before{background-image:url('https://admission.euba.sk/www_write/files/gallery/bratislava/5.jpg')}
 /* 26 Slovenya — Ljubljana */
-.premiumCountryGrid>a:nth-child(26):before{background-image:url('/assets/seo-media/photo-1731537271897-94ca2f2eb0ed.webp')}
+.premiumCountryGrid>a:nth-child(26):before{background-image:url(/assets/images/premium-rota.svg)}
 /* 27 İspanya — Barselona / Sagrada Familia */
 .premiumCountryGrid>a:nth-child(27):before{background-image:url('https://inmobiliare.com/wp-content/uploads/2025/11/sagrada.jpg')}
 /* 28 İsveç — Stockholm / Gamla Stan */

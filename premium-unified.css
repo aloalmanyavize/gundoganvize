@@ -39,7 +39,7 @@ html{scroll-padding-top:158px}
 #hizmetler,#iletisim,#ulkeler{scroll-margin-top:158px}
 :where(a,button,input,select,textarea):focus-visible{outline:3px solid #c9a06b;outline-offset:3px}
 .hero{background:#102b3e!important}
-.hero:before{background:linear-gradient(90deg,rgba(6,28,45,.98),rgba(13,46,62,.94) 52%,rgba(17,64,70,.72)),url('/assets/seo-media/photo-1499856871958-5b9627545d1a.webp') center/cover no-repeat!important}
+.hero:before{background:linear-gradient(90deg,rgba(6,28,45,.98),rgba(13,46,62,.94) 52%,rgba(17,64,70,.72)),url(/assets/images/premium-rota.svg) center/cover no-repeat!important}
 .hero .badge{background:#f5e7cf!important;color:#694b27!important;border-color:#ead8bb!important}
 .hero h1{line-height:1.04!important;letter-spacing:-.045em!important}
 .hero h1 span{color:#efd0a0!important;text-shadow:none!important}
