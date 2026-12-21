@@ -5,20 +5,32 @@ Disallow: /.github/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /_tools/
+Disallow: /.github/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /_tools/
+Disallow: /.github/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /_tools/
+Disallow: /.github/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /_tools/
+Disallow: /.github/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /_tools/
+Disallow: /.github/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /_tools/
+Disallow: /.github/
 
 Sitemap: https://gundoganvize.com/sitemap.xml
