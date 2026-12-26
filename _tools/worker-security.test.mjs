@@ -116,3 +116,17 @@ test("form action is restricted without blocking WhatsApp navigation", async () 
   assert.match(csp, /form-action 'self'/);
   assert.match(csp, /https:\/\/wa\.me/);
 });
+
+test("ensureSocialSEO does not duplicate existing OG/Twitter meta tags", async () => {
+  const env = mockEnv();
+  env.ASSETS.fetch = async () => new Response(
+    '<!doctype html><html lang="tr"><head><title>Test</title><meta name="description" content="Desc"><meta property="og:title" content="Test"><meta property="og:image" content="https://gundoganvize.com/assets/seo-media/photo-1.webp"><meta name="twitter:card" content="summary_large_image"></head><body><h1>Test</h1></body></html>',
+    { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
+  const response = await worker.fetch(new Request("https://gundoganvize.com/blog/test/"), env);
+  const html = await response.text();
+  assert.equal((html.match(/property="og:title"/gi) || []).length, 1);
+  assert.equal((html.match(/property="og:image"/gi) || []).length, 1);
+  assert.equal((html.match(/name="twitter:card"/gi) || []).length, 1);
+  assert.doesNotMatch(html, /og:image:secure_url/);
+});

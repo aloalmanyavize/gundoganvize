@@ -128,12 +128,15 @@ function ensureSocialSEO(html, canonical, path) {
   meta("property","og:title",title);
   meta("property","og:description",desc);
   meta("property","og:url",canonical);
-  meta("property","og:image",SOCIAL_IMAGE);
-  meta("property","og:image:secure_url",SOCIAL_IMAGE);
-  meta("property","og:image:type","image/png");
-  meta("property","og:image:width","1200");
-  meta("property","og:image:height","630");
-  meta("property","og:image:alt","Gündoğan Vize – Schengen vize danışmanlığı");
+  const hasOgImage = /<meta\s+[^>]*property=["']og:image["'][^>]*>/i.test(html);
+  if (!hasOgImage) {
+    meta("property","og:image",SOCIAL_IMAGE);
+    meta("property","og:image:secure_url",SOCIAL_IMAGE);
+    meta("property","og:image:type","image/png");
+    meta("property","og:image:width","1200");
+    meta("property","og:image:height","630");
+    meta("property","og:image:alt","Gündoğan Vize – Schengen vize danışmanlığı");
+  }
   html = html.replace(/<meta\s+name=["']twitter:card["']\s+content=["']summary["']\s*\/?>/i,'<meta name="twitter:card" content="summary_large_image">');
   meta("name","twitter:card","summary_large_image");
   meta("name","twitter:title",title);
