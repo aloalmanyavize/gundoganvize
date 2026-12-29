@@ -6,20 +6,46 @@ on:
     paths:
       - '_tools/generate_country_pages.py'
       - '.github/workflows/generate-country-pages.yml'
+      - '_tools/country-publish-gate.sh'
+  pull_request:
+    paths:
+      - '.github/workflows/generate-country-pages.yml'
+      - '_tools/country-publish-gate.sh'
+      - '_tools/generate_country_pages.py'
+      - '_tools/site_audit.py'
+      - '_tools/check_sitemap.py'
+      - '_tools/worker-security.test.mjs'
   schedule:
     # Her gün 06:15 UTC = Türkiye saatiyle 09:15 (UTC+3)
     - cron: '15 6 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: gundoganvize-daily-seo
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'gundoganvize-daily-seo' }}
   cancel-in-progress: false
 
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dry-run generation and mandatory checks
+        run: bash _tools/country-publish-gate.sh prepare
+
   generate:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,37 +56,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Generate country pages
-        run: python _tools/generate_country_pages.py
-      - name: Preserve manually researched country guides
-        run: |
-          git checkout HEAD -- almanya-vizesi/index.html
-          git checkout HEAD -- portekiz-vizesi/index.html
-          git checkout HEAD -- estonya-vizesi/index.html
-          git checkout HEAD -- norvec-vizesi/index.html
-          git checkout HEAD -- finlandiya-vizesi/index.html
-          git checkout HEAD -- avusturya-vizesi/index.html
-          git checkout HEAD -- belcika-vizesi/index.html
-          git checkout HEAD -- danimarka-vizesi/index.html
-          git checkout HEAD -- hollanda-vizesi/index.html
-          git checkout HEAD -- isvec-vizesi/index.html
-          git checkout HEAD -- cekya-vizesi/index.html
-          git checkout HEAD -- ispanya-vizesi/index.html
-          git checkout HEAD -- italya-vizesi/index.html
-          git checkout HEAD -- fransa-vizesi/index.html
-          git checkout HEAD -- polonya-vizesi/index.html
-          git checkout HEAD -- isvicre-vizesi/index.html
-          git checkout HEAD -- yunanistan-vizesi/index.html
-          git checkout HEAD -- bulgaristan-vizesi/index.html
-          git checkout HEAD -- hirvatistan-vizesi/index.html
-          git checkout HEAD -- macaristan-vizesi/index.html
-          git checkout HEAD -- romanya-vizesi/index.html
-          git checkout HEAD -- slovakya-vizesi/index.html
-          git checkout HEAD -- slovenya-vizesi/index.html
-          git checkout HEAD -- malta-vizesi/index.html
-          git checkout HEAD -- litvanya-vizesi/index.html
-          git checkout HEAD -- letonya-vizesi/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate, preserve researched guides, and validate before commit
+        run: bash _tools/country-publish-gate.sh prepare
       - name: Commit generated pages
+        shell: bash
         run: |
           git config user.name "gundoganvize-seo-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -68,11 +70,13 @@ jobs:
           if git diff --cached --quiet; then
             echo "No country page changes"
           else
-            git commit -m "Daily SEO: refresh Schengen country pages [skip ci]"
+            git commit -m "Daily SEO: refresh validated Schengen country pages"
             # Editorial publishing can update main simultaneously; rebase before pushing.
             for attempt in 1 2 3; do
               git fetch origin main
               git rebase origin/main
+              # Validate the actual rebased candidate, not only the original checkout.
+              bash _tools/country-publish-gate.sh check
               if git push origin HEAD:main; then
                 echo "Country pages published successfully"
                 exit 0
